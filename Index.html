@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SB Movie - Satish Panchal Hadta</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--p:#e50914;--bg:#141414;--c:#1f1f1f;--gold:#ffd700;--glass:rgba(255,255,255,0.05)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:#fff;overflow-x:hidden}
+
+/* LOGIN */
+#login-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:99999;display:flex;justify-content:center;align-items:center;background:url('https://assets.nflxext.com/ffe/siteui/vacation/6b782a3a-bb1f-4070-8509-9d67c7b92c95/IN-en-20230911-TRIFECTA-perspective_alpha_website_large.jpg') center/cover}
+#login-screen::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85)}
+.login-box{position:relative;background:rgba(0,0,0,0.8);padding:40px;border-radius:12px;width:90%;max-width:400px;text-align:center;border:1px solid #333;backdrop-filter:blur(15px)}
+.s-btns{display:grid;gap:12px;margin-top:20px}
+.s-btn{padding:14px;border-radius:6px;border:none;color:#fff;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.3s;font-size:15px}
+.s-btn:hover{transform:scale(1.02);opacity:0.9}
+.google{background:#db4437}.fb{background:#4267B2}.tw{background:#1DA1F2}.guest{background:#333}
+
+#main-app{display:none}
+
+/* HEADER */
+header{background:linear-gradient(to bottom,rgba(0,0,0,0.95),transparent);padding:15px 4%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5000;transition:0.3s}
+header.scrolled{background:#000;box-shadow:0 2px 20px rgba(0,0,0,0.5)}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo{font-size:32px;font-weight:900;color:var(--p);text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 20px rgba(229,9,20,0.6)}
+.dev{font-size:14px;font-weight:800;background:linear-gradient(to right,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase;letter-spacing:1px}
+.menu-tog{font-size:26px;cursor:pointer;color:#fff;padding:5px;z-index:5001}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#000;z-index:6000;transition:0.3s ease;padding-top:60px;overflow-y:auto;border-right:1px solid #333}
+.sidebar.active{left:0}
+.ov{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:5500;display:none;backdrop-filter:blur(5px)}
+.ov.active{display:block}
+.m-item{border-bottom:1px solid #222}
+.m-link{display:flex;justify-content:space-between;padding:16px 20px;color:#e5e5e5;cursor:pointer;font-size:15px;transition:0.2s}
+.m-link:hover{background:#1a1a1a;color:var(--p)}
+.sub{display:none;background:#0a0a0a;padding-left:20px}
+.sub a{display:block;padding:12px 15px;color:#777;text-decoration:none;font-size:13px;border-left:2px solid transparent;transition:0.2s}
+.sub a:hover{color:#fff;border-left-color:var(--p);background:#111}
+
+/* HERO SLIDER */
+.hero{height:65vh;position:relative;display:flex;align-items:flex-end;padding:0 4% 60px;overflow:hidden}
+.hero-slide{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;transition:opacity 1s ease-in-out;opacity:0}
+.hero-slide.active{opacity:1}
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,var(--bg) 5%,transparent 60%),linear-gradient(to right,rgba(0,0,0,0.8) 30%,transparent 70%)}
+.hero-c{position:relative;z-index:2;max-width:600px}
+.hero-c h1{font-size:48px;margin-bottom:10px;text-shadow:2px 2px 10px #000;line-height:1.1}
+.hero-tags{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+.tag{padding:3px 10px;border-radius:3px;font-size:11px;font-weight:bold;background:rgba(255,255,255,0.2);backdrop-filter:blur(5px)}
+.slider-dots{position:absolute;bottom:20px;left:4%;z-index:3;display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:0.3s}
+.dot.active{background:var(--p);transform:scale(1.2)}
+
+/* CONTROLS */
+.ctrl{padding:20px 4%;display:flex;gap:10px;flex-wrap:wrap;background:var(--bg);position:sticky;top:70px;z-index:4000}
+.ctrl input,.ctrl select{padding:12px 15px;border-radius:6px;border:1px solid #333;background:#222;color:#fff;outline:none;font-size:14px}
+.ctrl input:focus{border-color:var(--p)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;padding:20px 4%}
+.card{background:var(--c);border-radius:8px;overflow:hidden;cursor:pointer;transition:0.3s;position:relative}
+.card:hover{transform:scale(1.05);z-index:10;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.card img{width:100%;height:270px;object-fit:cover}
+.badge-rating{position:absolute;top:8px;left:8px;background:var(--gold);color:#000;padding:2px 6px;border-radius:3px;font-size:11px;font-weight:900}
+.badge-quality{position:absolute;top:8px;right:8px;background:var(--p);color:#fff;padding:2px 6px;border-radius:3px;font-size:10px;font-weight:bold}
+.c-info{padding:12px}
+.c-info h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.c-meta{font-size:11px;color:#aaa;display:flex;justify-content:space-between;align-items:center}
+.audio-tag{font-size:9px;background:#333;padding:1px 4px;border-radius:2px;color:#ddd}
+
+/* SUPER UPGRADED FAB BUTTON */
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,9,20,0.7)}70%{box-shadow:0 0 0 15px rgba(229,9,20,0)}100%{box-shadow:0 0 0 0 rgba(229,9,20,0)}}
+.fab{position:fixed;bottom:30px;right:30px;width:65px;height:65px;background:linear-gradient(135deg,#e50914,#b20710);color:#fff;border-radius:50%;font-size:28px;border:none;cursor:pointer;z-index:7000;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite;transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)}
+.fab:hover{transform:rotate(90deg) scale(1.15);animation:none;box-shadow:0 0 25px rgba(229,9,20,0.6)}
+.fab i{pointer-events:none}
+
+/* PREMIUM UPLOAD MODAL */
+.modal{display:none;position:fixed;z-index:8000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.95);justify-content:center;align-items:center;backdrop-filter:blur(8px)}
+.m-cont{background:rgba(24,24,24,0.95);padding:30px;border-radius:16px;width:90%;max-width:580px;position:relative;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(20px);box-shadow:0 25px 50px rgba(0,0,0,0.5)}
+.cls{position:absolute;top:15px;right:20px;font-size:24px;cursor:pointer;color:#aaa;z-index:10;transition:0.3s}
+.cls:hover{color:var(--p);transform:rotate(90deg)}
+
+/* Upload Type Tabs */
+.upload-tabs{display:flex;gap:8px;margin-bottom:20px;background:#111;padding:4px;border-radius:10px}
+.upload-tab{flex:1;padding:10px;text-align:center;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:0.3s;color:#888}
+.upload-tab.active{background:var(--p);color:#fff}
+.upload-tab:hover:not(.active){background:#222;color:#fff}
+
+/* Drag Drop Zone */
+.drop-zone{border:2px dashed #333;border-radius:12px;padding:30px;text-align:center;cursor:pointer;transition:0.3s;margin-bottom:15px;background:rgba(255,255,255,0.02)}
+.drop-zone:hover,.drop-zone.dragover{border-color:var(--p);background:rgba(229,9,20,0.05)}
+.drop-zone i{font-size:36px;color:#555;margin-bottom:10px}
+.drop-zone p{color:#888;font-size:13px}
+.drop-zone .preview-img{max-width:100%;max-height:150px;border-radius:8px;margin-top:10px;display:none}
+
+/* Progress Bar */
+.progress-container{display:none;margin-bottom:15px}
+.progress-bar{height:6px;background:#222;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--p),#ff6b6b);width:0%;transition:width 0.3s;border-radius:3px}
+.progress-text{font-size:11px;color:#888;margin-top:5px;text-align:right}
+
+.fg{margin-bottom:15px}
+.fg label{display:block;margin-bottom:5px;color:#aaa;font-size:13px;font-weight:600}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px;background:#111;border:1px solid #333;color:#fff;border-radius:8px;outline:none;transition:0.3s;font-size:14px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(229,9,20,0.1)}
+.fg-row{display:flex;gap:10px}
+.fg-row .fg{flex:1}
+
+.btn-sub{width:100%;padding:14px;background:linear-gradient(135deg,var(--p),#b20710);color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px;transition:0.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-sub:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(229,9,20,0.3)}
+
+/* DETAILS MODAL */
+.detail-header{display:flex;gap:15px;margin-bottom:15px}
+.detail-poster{width:120px;border-radius:8px;flex-shrink:0}
+.detail-meta{font-size:12px;color:#aaa;margin:8px 0;line-height:1.6}
+.detail-meta span{margin-right:10px}
+.dl-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #333;font-size:13px;align-items:center}
+.sh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.sh-item{text-align:center;padding:12px;background:#222;border-radius:8px;cursor:pointer;font-size:11px;transition:0.2s}
+.sh-item:hover{background:#333}
+.comment-box{width:100%;padding:10px;background:#222;border:1px solid #333;color:#fff;border-radius:6px;margin-top:10px;outline:none}
+.like-btn{background:none;border:1px solid #333;color:#fff;padding:8px 15px;border-radius:20px;cursor:pointer;font-size:13px;margin-top:10px;transition:0.3s}
+.like-btn:hover,.like-btn.liked{background:var(--p);border-color:var(--p)}
+
+/* PROFILE & FOOTER */
+.prof{background:#000;padding:40px 4%;margin-top:40px;text-align:center;border-top:1px solid #333}
+.prof-card{background:#181818;padding:25px;border-radius:12px;max-width:600px;margin:0 auto;border:1px solid #333}
+footer{text-align:center;padding:20px;color:#555;font-size:11px}
+.pag{display:flex;justify-content:center;gap:10px;padding:30px}
+.pg-btn{background:#333;color:#fff;border:none;padding:10px 20px;cursor:pointer;border-radius:6px;font-size:14px;transition:0.3s}
+.pg-btn:hover{background:var(--p)}
+
+@media(max-width:768px){
+    .hero h1{font-size:32px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card img{height:220px}
+    .detail-header{flex-direction:column;align-items:center;text-align:center}
+    .fab{bottom:20px;right:20px;width:55px;height:55px;font-size:24px}
+    .fg-row{flex-direction:column;gap:0}
+    .upload-tabs{flex-wrap:wrap}
+    .upload-tab{min-width:calc(50% - 4px)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+<div class="login-box">
+<h2 style="color:var(--p);margin-bottom:10px;font-size:36px;font-weight:900">SB MOVIE</h2>
+<p style="color:#aaa;font-size:13px">Premium Entertainment Platform</p>
+<div class="s-btns">
+<button class="s-btn google" onclick="doLogin('Google')"><i class="fab fa-google"></i> Google</button>
+<button class="s-btn fb" onclick="doLogin('Facebook')"><i class="fab fa-facebook-f"></i> Facebook</button>
+<button class="s-btn tw" onclick="doLogin('Twitter')"><i class="fab fa-twitter"></i> Twitter</button>
+<button class="s-btn guest" onclick="doLogin('Guest')">Continue as Guest</button>
+</div></div></div>
+
+<!-- MAIN APP -->
+<div id="main-app">
+<header id="hdr">
+<div class="logo-area">
+<div class="logo">SB MOVIE</div>
+<div class="dev">Created by Satish Panchal Hadta</div>
+</div>
+<div class="menu-tog" onclick="togMenu()"><i class="fas fa-bars"></i></div>
+</header>
+
+<div class="ov" onclick="togMenu()"></div>
+<div class="sidebar" id="sb">
+<div style="padding:20px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center">
+<b style="color:var(--p);font-size:20px">SB MOVIE</b>
+<i class="fas fa-times" onclick="togMenu()" style="font-size:20px;cursor:pointer"></i>
+</div>
+<div class="m-item"><div class="m-link" onclick="togSub('c1')">Categories <i class="fas fa-chevron-down"></i></div><div class="sub" id="c1"><a href="#">Bollywood</a><a href="#">Hollywood</a><a href="#">Hindi Dubbed</a><a href="#">South Dubbed</a><a href="#">Web Series</a></div></div>
+<div class="m-item"><div class="m-link" onclick="togSub('c2')">Genres <i class="fas fa-chevron-down"></i></div>
+<div class="sub" id="c2"><a href="#">Action</a><a href="#">Adventure</a><a href="#">Animation</a><a href="#">Biography</a><a href="#">Comedy</a><a href="#">Crime</a><a href="#">Drama</a><a href="#">Documentary</a><a href="#">Family</a><a href="#">Fantasy</a><a href="#">History</a><a href="#">Horror</a><a href="#">Musical</a><a href="#">Mystery</a><a href="#">Romance</a><a href="#">Sci-Fi</a><a href="#">Thriller</a><a href="#">War</a></div></div>
+<div class="m-item"><div class="m-link" onclick="togSub('c3')">More <i class="fas fa-chevron-down"></i></div>
+<div class="sub" id="c3"><a href="#">300MB Movies</a><a href="#">Awards</a><a href="#">Gujarati</a><a href="#">HD Movies</a><a href="#">HQ Movies</a><a href="#">South Voiceover Dubs</a><a href="#">Movielogy Collection</a><a href="#">Punjabi</a><a href="#">Talks</a><a href="#">Trailers</a></div></div>
+<div class="m-item"><a href="#" class="m-link" style="padding-left:20px"><i class="fas fa-user"></i> My Profile</a></div>
+</div>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="heroSlider">
+    <div class="hero-overlay"></div>
+    <div class="hero-c">
+        <div class="hero-tags">
+            <span class="tag">🔥 #1 Trending</span><span class="tag">4K HDR</span><span class="tag">Dolby Atmos</span>
+        </div>
+        <h1 id="heroTitle">Unlimited Movies<br>& Web Series</h1>
+        <p style="color:#ddd;margin-bottom:20px;font-size:16px" id="heroDesc">Watch anywhere. Cancel anytime. 8K Ultra HD Quality.</p>
+        <button class="btn-sub" style="width:auto;padding:12px 30px" onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})"><i class="fas fa-play"></i> Play Now</button>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<div class="ctrl">
+<input type="text" id="srch" placeholder="🔍 Search Movies, Series..." onkeyup="render()" style="flex:1">
+<select id="lang" onchange="render()"><option value="all">All Languages</option><option>Gujarati</option><option>Hindi</option><option>English</option><option>Punjabi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Marathi</option><option>Korean</option><option>Japanese</option></select>
+<select id="yr" onchange="render()">
+    <option value="all">All Years (1950-2026)</option>
+    <option>2026</option><option>2025</option><option>2024</option><option>2023</option>
+    <option>2022</option><option>2021</option><option>2020</option><option>2019</option>
+    <option>2018</option><option>2017</option><option>2016</option><option>2015</option>
+    <option>2014</option><option>2013</option><option>2012</option><option>2011</option>
+    <option>2010</option><option>2009</option><option>2008</option><option>2007</option>
+    <option>2006</option><option>2005</option><option>2004</option><option>2003</option>
+    <option>2002</option><option>2001</option><option>2000</option>
+    <option>1999</option><option>1998</option><option>1997</option><option>1996</option>
+    <option>1995</option><option>1990</option><option>1985</option><option>1980</option>
+    <option>1975</option><option>1970</option><option>1965</option><option>1960</option>
+    <option>1955</option><option>1950</option>
+</select>
+</div>
+
+<div class="grid" id="grd"></div>
+<div class="pag"><button class="pg-btn" onclick="chPg(-1)">← Prev</button><span id="pgi" style="align-self:center;color:#aaa;font-size:14px">Page 1</span><button class="pg-btn" onclick="chPg(1)">Next →</button></div>
+
+<div class="prof">
+<div class="prof-card">
+<i class="fas fa-user-astronaut" style="font-size:40px;color:var(--p);margin-bottom:15px"></i>
+<h3>Admin Profile</h3>
+<div id="bio" style="color:#ccc;font-size:14px;margin:10px 0;line-height:1.6">Welcome to SB Movie. Managed by Satish Panchal Hadta. We provide high quality 8K movies with no ads.</div>
+<button onclick="editBio()" style="background:#333;color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;margin-top:10px"><i class="fas fa-pen"></i> Edit Bio</button>
+</div></div>
+<footer>© 2026 SB Movie | Created by Satish Panchal Hadta</footer>
+
+<!-- SUPER UPGRADED FAB -->
+<button class="fab" onclick="openUp()" title="Upload Content"><i class="fas fa-cloud-upload-alt"></i></button>
+</div>
+
+<!-- PREMIUM UPLOAD MODAL -->
+<div id="upMod" class="modal">
+<div class="m-cont">
+<span class="cls" onclick="clMod('upMod')">&times;</span>
+<h3 style="color:var(--p);margin-bottom:20px;font-size:22px;display:flex;align-items:center;gap:10px"><i class="fas fa-cloud-upload-alt"></i> Premium Upload</h3>
+
+<!-- Upload Type Tabs -->
+<div class="upload-tabs">
+<div class="upload-tab active" onclick="setUploadType('movie',this)">🎬 Movie</div>
+<div class="upload-tab" onclick="setUploadType('short',this)">⚡ Short</div>
+<div class="upload-tab" onclick="setUploadType('trailer',this)">🎞️ Trailer</div>
+<div class="upload-tab" onclick="setUploadType('series',this)">📺 Series</div>
+</div>
+<input type="hidden" id="uType" value="movie">
+
+<!-- Drag Drop Zone -->
+<div class="drop-zone" id="dropZone" onclick="document.getElementById('uF').click()">
+<i class="fas fa-cloud-upload-alt"></i>
+<p>Drag & Drop or Click to Upload<br><span style="font-size:11px;color:#555">Supports: JPG, PNG, MP4 (Max 500MB)</span></p>
+<img class="preview-img" id="previewImg">
+</div>
+<input type="file" id="uF" accept="image/*,video/*" style="display:none" onchange="previewFile(this)">
+
+<!-- Progress Bar -->
+<div class="progress-container" id="progressContainer">
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-text" id="progressText">0%</div>
+</div>
+
+<div class="fg"><label>Title *</label><input type="text" id="uTi" placeholder="Enter movie title"></div>
+
+<div class="fg-row">
+<div class="fg"><label>Language</label><select id="uL"><option>Gujarati</option><option>Hindi</option><option>English</option><option>Punjabi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Marathi</option><option>Korean</option><option>Japanese</option></select></div>
+<div class="fg"><label>Year</label><select id="uY"><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2010</option><option>2005</option><option>2000</option><option>1995</option><option>1990</option><option>1985</option><option>1980</option><option>1975</option><option>1970</option><option>1965</option><option>1960</option><option>1955</option><option>1950</option></select></div>
+</div>
+
+<div class="fg-row">
+<div class="fg"><label>Director</label><input type="text" id="uDir" placeholder="Director Name"></div>
+<div class="fg"><label>Cast</label><input type="text" id="uCast" placeholder="Actor Names"></div>
+</div>
+
+<div class="fg-row">
+<div class="fg"><label>IMDB Rating</label><input type="number" id="uRate" min="0" max="10" step="0.1" placeholder="8.5"></div>
+<div class="fg"><label>Duration</label><input type="text" id="uDur" placeholder="2h 15m"></div>
+</div>
+
+<div class="fg-row">
+<div class="fg"><label>Age Rating</label><select id="uAge"><option>U/A</option><option>A</option><option>U</option><option>PG</option><option>R</option></select></div>
+<div class="fg"><label>Audio Quality</label><select id="uAudio"><option>Dolby Atmos</option><option>5.1 Surround</option><option>Stereo</option><option>Mono</option></select></div>
+</div>
+
+<div class="fg"><label>Description</label><textarea id="uD" rows="3" placeholder="Movie description (2-3 lines)..."></textarea></div>
+
+<h4 style="color:var(--gold);margin:15px 0 10px;font-size:14px"><i class="fas fa-link"></i> Download Links</h4>
+<div class="fg"><label>8K Ultra HD Link (Size)</label><input type="text" id="uL8k" placeholder="https://... | 12 GB"></div>
+<div class="fg"><label>4K HDR Link (Size)</label><input type="text" id="uL4k" placeholder="https://... | 6 GB"></div>
+<div class="fg"><label>1080p Full HD Link (Size)</label><input type="text" id="uL1080" placeholder="https://... | 1.5 GB"></div>
+<div class="fg"><label>720p HD Link (Size)</label><input type="text" id="uL720" placeholder="https://... | 800 MB"></div>
+<div class="fg"><label>480p SD Link (Size)</label><input type="text" id="uL480" placeholder="https://... | 300 MB"></div>
+
+<button class="btn-sub" onclick="procUp()"><i class="fas fa-upload"></i> UPLOAD HIGH QUALITY</button>
+</div></div>
+
+<!-- DETAILS MODAL -->
+<div id="dtMod" class="modal">
+<div class="m-cont">
+<span class="cls" onclick="clMod('dtMod')">&times;</span>
+<div class="detail-header">
+<img id="dI" class="detail-poster"><div>
+<h2 id="dT" style="color:var(--p);margin-bottom:5px;font-size:22px"></h2>
+<div style="color:var(--gold);font-size:14px;margin-bottom:5px"><i class="fas fa-star"></i> <span id="dRate">8.5</span>/10 • <span id="dViews">1.2M</span> Views</div>
+<div class="detail-meta">
+<span id="dY">2026</span>•<span id="dL">Hindi</span>•<span id="dDur">2h 15m</span>•<span style="border:1px solid #666;padding:0 4px;border-radius:2px" id="dAge">U/A</span>
+</div>
+<div style="font-size:12px;color:#888;margin-bottom:5px">🎬 Dir: <span id="dDir" style="color:#ccc"></span></div>
+<div style="font-size:12px;color:#888">🎭 Cast: <span id="dCast" style="color:#ccc"></span></div>
+<div style="font-size:12px;color:#888;margin-top:5px">🎵 <span id="dAudio" style="color:#ccc">Dolby Atmos</span></div>
+</div>
+</div>
+<p id="dD" style="font-size:14px;color:#ddd;line-height:1.6;margin-bottom:15px"></p>
+<button class="like-btn" id="likeBtn" onclick="toggleLike(this)"><i class="far fa-heart"></i> Like</button>
+
+<div style="background:#111;padding:15px;border-radius:8px;margin-top:15px">
+<h4 style="font-size:15px;margin-bottom:15px"><i class="fas fa-download" style="color:var(--p)"></i> Download Options</h4>
+<div class="dl-row"><span>8K Ultra HD <span style="color:#666">(12 GB)</span></span><div style="display:flex;gap:5px;align-items:center"><select style="background:#333;color:#fff;border:none;padding:5px;border-radius:4px;font-size:11px"><option>⚡ Fast</option><option>🐢 Slow</option></select><a href="#" class="btn-sub" style="width:auto;padding:6px 12px;font-size:11px">Download</a></div></div>
+<div class="dl-row"><span>4K HDR <span style="color:#666">(6 GB)</span></span><a href="#" class="btn-sub" style="width:auto;padding:6px 12px;font-size:11px">Download</a></div>
+<div class="dl-row"><span>1080p Full HD <span style="color:#666">(1.5 GB)</span></span><a href="#" class="btn-sub" style="width:auto;padding:6px 12px;font-size:11px">Download</a></div>
+<div class="dl-row"><span>720p HD <span style="color:#666">(800 MB)</span></span><a href="#" class="btn-sub" style="width:auto;padding:6px 12px;font-size:11px">Download</a></div>
+<div class="dl-row"><span>480p SD <span style="color:#666">(300 MB)</span></span><a href="#" class="btn-sub" style="width:auto;padding:6px 12px;font-size:11px">Download</a></div>
+</div>
+
+<h4 style="margin-top:20px;font-size:14px">Share via App</h4>
+<div class="sh-grid">
+<div class="sh-item" onclick="alert('Opening Telegram...')"><i class="fab fa-telegram" style="color:#0088cc;font-size:20px"></i><br>Telegram</div>
+<div class="sh-item" onclick="alert('Opening VidMate...')"><i class="fas fa-download" style="color:#d32f2f;font-size:20px"></i><br>VidMate</div>
+<div class="sh-item" onclick="alert('Opening MX Player...')"><i class="fas fa-play" style="color:#f5c518;font-size:20px"></i><br>MX Player</div>
+<div class="sh-item" onclick="alert('Opening WhatsApp...')"><i class="fab fa-whatsapp" style="color:#25D366;font-size:20px"></i><br>WhatsApp</div>
+</div>
+
+<h4 style="margin-top:20px;font-size:14px">💬 Comments</h4>
+<div id="commentList" style="max-height:100px;overflow-y:auto;margin-top:8px;font-size:13px;color:#aaa"></div>
+<input type="text" class="comment-box" placeholder="Write a comment..." onkeydown="addComment(event)">
+</div></div>
+
+<script>
+// === SECURITY: Input Sanitizer ===
+function sanitize(str){if(!str)return'';const d=document.createElement('div');d.textContent=str;return d.innerHTML}
+
+// === HERO SLIDER ===
+const heroSlides=[
+'https://image.tmdb.org/t/p/original/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg',
+'https://image.tmdb.org/t/p/original/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg',
+'https://image.tmdb.org/t/p/original/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg',
+'https://image.tmdb.org/t/p/original/fiVW06jE7z9YnO4trhaMEdclSiC.jpg',
+'https://image.tmdb.org/t/p/original/pFlaoOXZeyto1Gc0mHNOqN3wIUy.jpg',
+'https://image.tmdb.org/t/p/original/1E5baAaEse26fej7uHcjOgEE2t2.jpg',
+'https://image.tmdb.org/t/p/original/bQS43HSLZzMjZkcHJz4fGc7fgNk.jpg',
+'https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg',
+'https://image.tmdb.org/t/p/original/hu40Udp7PBtpsmHNjFEMn0s3JAB.jpg',
+'https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg'
+];
+let currentSlide=0;
+function initSlider(){
+    const slider=document.getElementById('heroSlider');
+    const dots=document.getElementById('sliderDots');
+    heroSlides.forEach((img,i)=>{
+        const slide=document.createElement('div');
+        slide.className=`hero-slide ${i===0?'active':''}`;
+        slide.style.backgroundImage=`url('${img}')`;
+        slider.insertBefore(slide,slider.firstChild);
+        const dot=document.createElement('div');
+        dot.className=`dot ${i===0?'active':''}`;
+        dot.onclick=()=>goToSlide(i);
+        dots.appendChild(dot);
+    });
+    setInterval(()=>goToSlide((currentSlide+1)%heroSlides.length),4000);
+}
+function goToSlide(n){
+    document.querySelectorAll('.hero-slide').forEach((s,i)=>s.classList.toggle('active',i===n));
+    document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n));
+    currentSlide=n;
+}
+
+// === DATA ===
+let movs=[],cp=1,pp=16;
+const dirs=["Rajamouli","Nolan","Spielberg","Karan Johar","SS Rajamouli","Christopher Nolan","Denis Villeneuve"];
+const casts=["Shah Rukh Khan, Deepika","Tom Hardy, Cillian Murphy","Allu Arjun, Rashmika","Prabhas, Amitabh","Leo DiCaprio, Brad Pitt"];
+for(let i=1;i<=50;i++){
+    const r=(Math.random()*2+7).toFixed(1);
+    const v=(Math.random()*5+0.5).toFixed(1);
+    const dur=`${Math.floor(Math.random()*1+1)}h ${Math.floor(Math.random()*50+10)}m`;
+    const years=[2026,2025,2024,2023,2022,2021,2020,2019,2018,2015,2010,2005,2000,1995,1990,1985,1980,1975,1970,1965,1960,1955,1950];
+    const ages=["U/A","A","U","PG"];
+    const audios=["Dolby Atmos","5.1 Surround","Stereo"];
+    movs.push({id:i,t:`Premium Movie ${i}`,d:`This is a high quality description for movie ${i}. Best visual experience guaranteed in 8K Ultra HD with Dolby Atmos sound.`,img:`https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg`,y:String(years[i%years.length]),l:i%3===0?"Gujarati":i%2===0?"Hindi":"English",rate:r,views:v+'M',dur:dur,dir:dirs[i%dirs.length],cast:casts[i%casts.length],age:ages[i%ages.length],audio:audios[i%audios.length]});
+}
+
+// === LOGIN ===
+function doLogin(p){
+    const b=event.currentTarget;
+    b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Connecting...';
+    setTimeout(()=>{
+        document.getElementById('login-screen').style.display='none';
+        document.getElementById('main-app').style.display='block';
+        initSlider();render();
+    },1200);
+}
+
+// === MENU ===
+function togMenu(){document.getElementById('sb').classList.toggle('active');document.querySelector('.ov').classList.toggle('active')}
+function togSub(id){const el=document.getElementById(id);const isOpen=el.style.display==='block';document.querySelectorAll('.sub').forEach(e=>e.style.display='none');if(!isOpen)el.style.display='block'}
+
+// === RENDER ===
+function render(){
+    const g=document.getElementById('grd');g.innerHTML='';
+    const s=sanitize(document.getElementById('srch').value.toLowerCase());
+    const l=document.getElementById('lang').value;
+    const y=document.getElementById('yr').value;
+    const f=movs.filter(m=>m.t.toLowerCase().includes(s)&&(l==='all'||m.l===l)&&(y==='all'||m.y===y));
+    const st=(cp-1)*pp,en=st+pp;
+    const totalPages=Math.ceil(f.length/pp);
+    f.slice(st,en).forEach(m=>{
+        g.innerHTML+=`<div class="card" onclick="openDt(${m.id})">
+            <div class="badge-rating">⭐ ${m.rate}</div>
+            <div class="badge-quality">4K</div>
+            <img src="${m.img}" loading="lazy">
+            <div class="c-info"><h3>${sanitize(m.t)}</h3>
+            <div class="c-meta"><span>${m.y} • ${m.dur}</span><span class="audio-tag">${m.l.toUpperCase()}</span></div>
+            </div></div>`;
+    });
+    document.getElementById('pgi').innerText=`Page ${cp} of ${totalPages||1}`;
+}
+function chPg(d){cp+=d;if(cp<1)cp=1;render();window.scrollTo({top:0,behavior:'smooth'})}
+
+// === UPLOAD SYSTEM ===
+function openUp(){
+    // SECURITY: Admin Password Check
+    const pass=prompt("🔒 Admin Access Required\nEnter Password:");
+    if(pass!=="satish123"){alert("❌ Wrong Password!");return}
+    document.getElementById('upMod').style.display='flex';
+}
+
+function setUploadType(type,el){
+    document.getElementById('uType').value=type;
+    document.querySelectorAll('.upload-tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+}
+
+// Drag & Drop
+const dropZone=document.getElementById('dropZone');
+dropZone.addEventListener('dragover',(e)=>{e.preventDefault();dropZone.classList.add('dragover')});
+dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop',(e)=>{
+    e.preventDefault();dropZone.classList.remove('dragover');
+    if(e.dataTransfer.files.length){
+        document.getElementById('uF').files=e.dataTransfer.files;
+        previewFile(document.getElementById('uF'));
+    }
+});
+
+function previewFile(input){
+    if(input.files&&input.files[0]){
+        const reader=new FileReader();
+        reader.onload=function(e){
+            const preview=document.getElementById('previewImg');
+            preview.src=e.target.result;
+            preview.style.display='block';
+            dropZone.querySelector('i').style.display='none';
+            dropZone.querySelector('p').style.display='none';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function simulateProgress(callback){
+    const container=document.getElementById('progressContainer');
+    const fill=document.getElementById('progressFill');
+    const text=document.getElementById('progressText');
+    container.style.display='block';
+    let progress=0;
+    const interval=setInterval(()=>{
+        progress+=Math.random()*15;
+        if(progress>=100){progress=100;clearInterval(interval);setTimeout(callback,300)}
+        fill.style.width=progress+'%';
+        text.innerText=Math.round(progress)+'%';
+    },200);
+}
+
+function procUp(){
+    const t=sanitize(document.getElementById('uTi').value);
+    if(!t){alert('⚠️ Title is required!');return}
+    
+    simulateProgress(()=>{
+        const f=document.getElementById('uF');
+        const dir=sanitize(document.getElementById('uDir').value)||'Unknown';
+        const cast=sanitize(document.getElementById('uCast').value)||'Star Cast';
+        const l=document.getElementById('uL').value;
+        const y=document.getElementById('uY').value;
+        const rate=document.getElementById('uRate').value||'NEW';
+        const dur=sanitize(document.getElementById('uDur').value)||'2h 00m';
+        const age=document.getElementById('uAge').value;
+        const audio=document.getElementById('uAudio').value;
+        const d=sanitize(document.getElementById('uD').value)||'New Upload';
+        
+        let img="https://via.placeholder.com/300x450?text=New+Upload";
+        
+        const addWithImg=(imgSrc)=>{
+            movs.unshift({id:Date.now(),t:t,d:d,img:imgSrc,y:y,l:l,rate:rate,views:'0',dur:dur,dir:dir,cast:cast,age:age,audio:audio});
+            render();clMod('upMod');
+            // Reset form
+            document.getElementById('uTi').value='';
+            document.getElementById('uDir').value='';
+            document.getElementById('uCast').value='';
+            document.getElementById('uD').value='';
+            document.getElementById('previewImg').style.display='none';
+            dropZone.querySelector('i').style.display='block';
+            dropZone.querySelector('p').style.display='block';
+            document.getElementById('progressContainer').style.display='none';
+            document.getElementById('progressFill').style.width='0%';
+            alert('✅ Uploaded Successfully in High Quality!');
+        };
+        
+        if(f.files&&f.files[0]){
+            const reader=new FileReader();
+            reader.onload=e=>addWithImg(e.target.result);
+            reader.readAsDataURL(f.files[0]);
+        }else{addWithImg(img)}
+    });
+}
+
+// === DETAILS ===
+function openDt(id){
+    const m=movs.find(x=>x.id===id);if(!m)return;
+    document.getElementById('dI').src=m.img;
+    document.getElementById('dT').innerText=m.t;
+    document.getElementById('dD').innerText=m.d;
+    document.getElementById('dY').innerText=m.y;
+    document.getElementById('dL').innerText=m.l;
+    document.getElementById('dRate').innerText=m.rate;
+    document.getElementById('dViews').innerText=m.views;
+    document.getElementById('dDur').innerText=m.dur;
+    document.getElementById('dDir').innerText=m.dir;
+    document.getElementById('dCast').innerText=m.cast;
+    document.getElementById('dAge').innerText=m.age||'U/A';
+    document.getElementById('dAudio').innerText=m.audio||'Dolby Atmos';
+    document.getElementById('commentList').innerHTML='<div style="padding:5px 0;border-bottom:1px solid #222"><b>Rahul:</b> Amazing movie! 🔥</div><div style="padding:5px 0"><b>Priya:</b> Best quality 👌</div>';
+    document.getElementById('likeBtn').innerHTML='<i class="far fa-heart"></i> Like';
+    document.getElementById('likeBtn').classList.remove('liked');
+    document.getElementById('dtMod').style.display='flex';
+}
+function toggleLike(btn){btn.classList.toggle('liked');btn.innerHTML=btn.classList.contains('liked')?'<i class="fas fa-heart"></i> Liked!':'<i class="far fa-heart"></i> Like'}
+function addComment(e){
+    if(e.key==='Enter'&&e.target.value.trim()){
+        const val=sanitize(e.target.value);
+        const list=document.getElementById('commentList');
+        list.innerHTML+=`<div style="padding:5px 0;border-bottom:1px solid #222"><b>You:</b> ${val}</div>`;
+        e.target.value='';list.scrollTop=list.scrollHeight;
+    }
+}
+function editBio(){const n=prompt("Enter new Bio:",document.getElementById('bio').innerText);if(n)document.getElementById('bio').innerText=sanitize(n)}
+function clMod(id){document.getElementById(id).style.display='none'}
+window.onscroll=function(){document.getElementById('hdr').classList.toggle('scrolled',window.scrollY>50)};
+window.onclick=function(e){if(e.target.classList.contains('modal'))e.target.style.display='none'};
+</script>
+</body>
+</html>
+```
